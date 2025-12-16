@@ -21,10 +21,8 @@ export const SocketProvider = ({ children }) => {
                 // Let's try relative path first as per our fix.
             });
 
-            // Actually, in `chat.service.js` we used `io("http://localhost:5000")`. 
-            // We should stick to one instance or managing it here globally.
-            // Let's use the hardcoded URL for stability as we did in the fix.
-            const s = io("http://localhost:5000");
+            // Use environment variable for socket URL
+            const s = io(import.meta.env.VITE_API_URL || "http://localhost:5000");
 
             s.on("connect", () => {
                 console.log("Global Socket Connected", s.id);

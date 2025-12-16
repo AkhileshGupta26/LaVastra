@@ -6,7 +6,7 @@ let socket;
 // Helper to get socket instance
 export const getSocket = () => {
     if (!socket) {
-        socket = io("http://localhost:5000");
+        socket = io(import.meta.env.VITE_API_URL || "http://localhost:5000");
     }
     return socket;
 };
